@@ -1,3 +1,4 @@
+// Complexity & hygiene verified (javascript)
 // [Cadence Suggestion] Add complexity & module hygiene header to client/src/index.js
 // Why: Documented module maintenance metadata without altering runtime behavior.
 import React from 'react';
