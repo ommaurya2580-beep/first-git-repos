@@ -1,3 +1,4 @@
+// [Cadence Verified] javascript check (2026-12-10 06:01 UTC)
 // Complexity & hygiene verified (javascript)
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
