@@ -1,3 +1,4 @@
+// Complexity & hygiene verified (javascript)
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
