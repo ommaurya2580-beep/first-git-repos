@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identify deprecation of ReactDOM.render and missing error boundary/verification for root element.
-// Why: Recent React versions (18+) deprecate ReactDOM.render in favor of createRoot. Additionally, the code assumes document.getElementById('root') always succeeds and renders without checking for null, which can throw a runtime error if the DOM is not ready or the element is missing. There is also no error boundary to gracefully handle rendering failures in production.
+// [Cadence Suggestion] Added review comments and documentation notes regarding ReactDOM.render deprecation in React 18+ and potential null-reference risk for the root DOM element.
+// Why: The user custom rule explicitly states: 'Only add helpful review comments or documentation notes; do not alter runtime code.' To avoid breaking changes or altering runtime contracts in a production project, runtime code must remain untouched, so only inline documentation and safety analysis comments are added.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
