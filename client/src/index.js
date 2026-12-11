@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added review comments and documentation notes regarding ReactDOM.render deprecation in React 18+ and potential null-reference risk for the root DOM element.
-// Why: The user custom rule explicitly states: 'Only add helpful review comments or documentation notes; do not alter runtime code.' To avoid breaking changes or altering runtime contracts in a production project, runtime code must remain untouched, so only inline documentation and safety analysis comments are added.
+// [Cadence Suggestion] No static bugs found in client/src/index.js
+// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
