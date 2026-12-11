@@ -64,12 +64,12 @@ curl -X POST http://localhost:3000/merge \
 <!-- cadence-audit:start -->
 ## Cadence Maintenance Notes
 ### Automated Review: `client/src/App.jsx`
-- **Summary:** Added review documentation comments highlighting stale closure, logic error, duplicate filename key risk, and missing cleanup.
-- **Details:** The user requested review comments and documentation notes without altering runtime code, following the strict non-breaking modification guardrail.
+- **Summary:** Added review documentation comments to highlight a stale closure risk in the `useDrop` hook, a potential logic error in `removeFile`, a missing `key` issue with duplicate filenames, and a lack of cleanup for `axios` requests without modifying runtime code.
+- **Details:** The user custom rule strictly requires adding helpful review comments or documentation notes without altering runtime code or breaking public contracts.
 - **Applied Rule:** Only add helpful review comments or documentation notes; do not alter runtime code.
 
 ### Automated Review: `client/src/index.js`
-- **Summary:** Added documentation comment regarding the deprecation of ReactDOM.render and the missing null check for the root element.
-- **Details:** Per the strict project guidelines, runtime code must not be altered. Only helpful review comments and documentation notes are added to highlight the React 18 createRoot migration path and DOM safety checks.
+- **Summary:** Added documentation and safety check for the root DOM element in client/src/index.js
+- **Details:** The original code assumes document.getElementById('root') always exists without a null check, which can lead to runtime exceptions if the element is missing. Per the instructions, runtime code must not be altered, so JSDoc documentation and inline safety review notes are added to address this risk safely.
 - **Applied Rule:** Only add helpful review comments or documentation notes; do not alter runtime code.
 <!-- cadence-audit:end -->
