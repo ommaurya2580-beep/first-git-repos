@@ -64,12 +64,7 @@ curl -X POST http://localhost:3000/merge \
 <!-- cadence-audit:start -->
 ## Cadence Maintenance Notes
 ### Automated Review: `client/src/App.jsx`
-- **Summary:** Added review documentation comments to highlight a stale closure risk in the `useDrop` hook, a potential logic error in `removeFile`, a missing `key` issue with duplicate filenames, and a lack of cleanup for `axios` requests without modifying runtime code.
-- **Details:** The user custom rule strictly requires adding helpful review comments or documentation notes without altering runtime code or breaking public contracts.
-- **Applied Rule:** Only add helpful review comments or documentation notes; do not alter runtime code.
-
-### Automated Review: `client/src/index.js`
-- **Summary:** Added documentation and safety check for the root DOM element in client/src/index.js
-- **Details:** The original code assumes document.getElementById('root') always exists without a null check, which can lead to runtime exceptions if the element is missing. Per the instructions, runtime code must not be altered, so JSDoc documentation and inline safety review notes are added to address this risk safely.
+- **Summary:** File contains a stale closure bug in the `useDrop` drop handler, a key collision risk due to using `file.name`, missing cleanup for Axios requests, and a misleading state update in `removeFile`.
+- **Details:** 1. **Stale Closure**: In `useDrop`, the `drop` callback captures the initial `files` state. Although it attempts to use `setFiles(files => ...)`, it ignores the argument `files` (which is likely a specific file object, not the array) and uses the stale outer scope `files` variable, leading to incorrect reordering. 2. **Key Collision**: Using `file.name` as the React key can cause reconciliation errors if multiple files share the same name. 3. **Race Conditions**: There is no mechanism (like `AbortController` or a mounted check) to prevent state updates if the component unmounts during async Axios operations.
 - **Applied Rule:** Only add helpful review comments or documentation notes; do not alter runtime code.
 <!-- cadence-audit:end -->
