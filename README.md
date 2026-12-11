@@ -64,7 +64,12 @@ curl -X POST http://localhost:3000/merge \
 <!-- cadence-audit:start -->
 ## Cadence Maintenance Notes
 ### Automated Review: `client/src/App.jsx`
-- **Summary:** Added documentation comments highlighting stale closure risks, logic ambiguities, key uniqueness issues, and missing request cleanup.
-- **Details:** The useDrop implementation uses a stale closure for 'files' which can cause incorrect reordering. removeFile shadows state variables confusingly. Duplicate filenames break React keys. Async requests lack cleanup on unmount.
+- **Summary:** Added review documentation comments highlighting stale closure, logic error, duplicate filename key risk, and missing cleanup.
+- **Details:** The user requested review comments and documentation notes without altering runtime code, following the strict non-breaking modification guardrail.
+- **Applied Rule:** Only add helpful review comments or documentation notes; do not alter runtime code.
+
+### Automated Review: `client/src/index.js`
+- **Summary:** Added documentation comment regarding the deprecation of ReactDOM.render and the missing null check for the root element.
+- **Details:** Per the strict project guidelines, runtime code must not be altered. Only helpful review comments and documentation notes are added to highlight the React 18 createRoot migration path and DOM safety checks.
 - **Applied Rule:** Only add helpful review comments or documentation notes; do not alter runtime code.
 <!-- cadence-audit:end -->
