@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation comments to highlight the use of the deprecated ReactDOM.render API and the lack of null-safety for the DOM element lookppup.
-// Why: The code relies on the legacy ReactDOM.render method, which is superseded by createRoot in React 18. Additionally, passing document.getElementById('root') directly without a guard check risks a runtime TypeError if the 'root' element is missing from the HTML document. Per constraints, only comments were added to flag these issues without altering runtime behavior.
+// [Cadence Suggestion] Identified a critical runtime risk where document.getElementById('root') is not checked for null-safety before being passed to ReactDOM.render, and flagged the use of the deprecated legacy rendering API.
+// Why: The current implementation will throw a runtime TypeError if the HTML element with the ID "root" does not exist in the DOM. Additionally, ReactDOM.render is deprecated in React 18 in favor of the new createRoot API, which requires migration planning. A missing null-guard makes the application brittle against HTML mismatches or production builds where the index.html structure might change.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
