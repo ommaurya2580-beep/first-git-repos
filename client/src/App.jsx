@@ -1,3 +1,5 @@
+// [Cadence Suggestion] Identified a critical React hook implementation error in `removeFile` that risks stale state updates and UI inconsistency.
+// Why: The function `removeFile` directly references the `files` state variable inside `setFiles(files.filter(...))`. In React, when used within asynchronous callbacks or potentially stale closures (especially when combined with `useDrop`), `files` might refer to outdated data, causing incorrect filtering or item not being removed. This violates the recommended functional update pattern (`setFiles(prev => ...)`) already noted in the file's own documentation but not fully applied consistently in this specific function. This is a standard React state update bug.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
