@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified deprecated ReactDOM.render and missing null-safety check for document.getElementById('root').
-// Why: The code uses ReactDOM.render, which is deprecated in React 18 in favor of createRoot. Additionally, document.getElementById('root') is used without verifying that the element exists, which can cause a runtime error if the HTML structure is incorrect or the script loads before the DOM is ready. Per the strict instruction to not alter runtime code, only documentation and review comments addressing these issues have been added.
+// [Cadence Suggestion] Added code review comments regarding deprecated ReactDOM.render and missing null-safety for the root element without altering runtime execution.
+// Why: Per strict instructions to not alter runtime code and only add helpful review comments or documentation notes, runtime code was preserved while documenting React 18 migration and null-safety risks.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
