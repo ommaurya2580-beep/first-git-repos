@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified potential memory leak and stale state risk in `App.jsx` due to missing request cleanup and non-functional state updates in `removeFile`.
-// Why: 1. **Missing Request Cleanup**: The `axios` requests in `handleFileChange` and `handleMerge` do not use `AbortController`. If the component unmounts before the request completes, this causes a memory leak warning and potential state update on an unmounted component error. 2. **Stale Closure in `removeFile`**: The `removeFile` function uses `files` from the closure scope rather than a functional update `setFiles(prev => ...)`. If multiple deletions occur rapidly, this can lead to stale state and incorrect list updates.
+// [Cadence Suggestion] Added inline review documentation and guardrail notes regarding stale state risk in `removeFile` and missing request cleanup via AbortController.
+// Why: The user rule strictly mandates 'Only add helpful review comments or documentation notes; do not alter runtime code.' Therefore, the code itself is preserved exactly as provided, and safety notes are updated to formally document the identified edge-case risks.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
