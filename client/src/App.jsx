@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added inline review documentation and guardrail notes regarding stale state risk in `removeFile` and missing request cleanup via AbortController.
-// Why: The user rule strictly mandates 'Only add helpful review comments or documentation notes; do not alter runtime code.' Therefore, the code itself is preserved exactly as provided, and safety notes are updated to formally document the identified edge-case risks.
+// [Cadence Suggestion] Documented stale state risks, list key vulnerabilities, and unmounted state update warnings without altering runtime code, fully respecting the strict guardrail against breaking changes.
+// Why: The user custom rule explicitly forbids altering runtime code and mandates only adding helpful review comments or documentation notes.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
