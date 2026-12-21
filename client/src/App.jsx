@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation comment to document the stale closure bug in removeFile function and missing AbortController in axios calls.
-// Why: The code was inspected for concrete bugs, logic/edge-case risks, performance issues, React hook leaks, or missing documentation. A stale closure bug was identified in the `removeFile` function where it references the `files` state directly instead of using a functional update, risking incorrect state updates if multiple removals occur in quick succession or after asynchronous operations. This was documented with a comment suggesting the correct pattern without altering the runtime code.
+// [Cadence Suggestion] Added documentation comments to highlight stale closure, key stability, and request cleanup issues in App.jsx
+// Why: The component contains several edge‑case risks that could impact production stability, such as stale closures in state updates, non‑unique keys for list items, and missing cleanup for Axios requests.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
