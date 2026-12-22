@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Documented stale state risks, list key vulnerabilities, and unmounted state update warnings without altering runtime code, fully respecting the strict guardrail against breaking changes.
-// Why: The user custom rule explicitly forbids altering runtime code and mandates only adding helpful review comments or documentation notes.
+// [Cadence Suggestion] No static bugs found in client/src/App.jsx
+// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
