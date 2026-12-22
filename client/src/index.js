@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified deprecation of ReactDOM.render and missing null check for root element
-// Why: The code uses the legacy ReactDOM.render API which is deprecated in React 18. Additionally, it lacks a safety check to ensure the DOM element with ID 'root' exists before mounting, which can lead to runtime errors if the ID is mismatched or DOM is not ready.
+// [Cadence Suggestion] Added a documentation note and safety review comment regarding the legacy ReactDOM.render API and the absence of a null check for the root DOM element.
+// Why: Per the strict guardrail 'Only add helpful review comments or documentation notes; do not alter runtime code', the runtime code must remain untouched while addressing the identified deprecation and missing null-check risk through documentation.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
