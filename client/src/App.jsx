@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added comprehensive code review documentation regarding stale closures, key stability, unmounted state updates, and variable shadowing in accordance with strict non-breaking guardrails.
-// Why: The file lacks runtime defects requiring changes, but contains architectural edge-case risks. To satisfy the guardrail of not altering runtime code while providing helpful review comments, the documentation block was updated to explicitly highlight these maintenance concerns.
+// [Cadence Suggestion] Review identified a potential React hook dependency issue and logic risk, added non-breaking documentation comments to guide maintenance without altering runtime code.
+// Why: The initial axios call inside handleFileChange lacks an abort mechanism, and removeFile relies on direct state reading instead of function-form updates, creating potential edge-case risks. Only documentation notes are added per guardrails.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
