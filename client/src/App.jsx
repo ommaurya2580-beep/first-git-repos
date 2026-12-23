@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added comprehensive architectural code review notes and documentation regarding stale closures, unmounted state update risks, key stability, and variable scoping inside client/src/App.jsx without altering any runtime code.
-// Why: Per strict senior code maintainer guardrails and user instructions to only add helpful review comments or documentation notes without altering runtime code or runtime contracts, architectural review annotations were injected into the file header.
+// [Cadence Suggestion] Identified a stale closure risk in the `removeFile` function which relies on outer-scope `files` state rather than a functional state update, potentially leading to incorrect list filtering if multiple operations occur rapidly or state is out of sync.
+// Why: The current implementation `files.filter` captures the `files` state from the render cycle in which the event handler was created. Using the functional update form `setFiles(prev => prev.filter(...))` is the standard React pattern to ensure the operation is based on the most recent state, preventing edge-case bugs and race conditions without altering runtime contracts.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
