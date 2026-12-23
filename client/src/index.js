@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Review comments added to flag the deprecated ReactDOM.render API and the potential runtime error if the root DOM element is missing; no runtime code alterations were made.
-// Why: The code relies on the legacy ReactDOM.render signature, which is non-recommended in modern React versions, and mounts directly to document.getElementById('root') without verifying the element's existence. Since the guardrail strictly forbids altering runtime code, only documentation comments were added to highlight these issues for future maintenance teams.
+// [Cadence Suggestion] Identified deprecated `ReactDOM.render` usage (React 18+) and missing null-check for `document.getElementById('root')`, which causes a crash if the DOM node is absent.
+// Why: Modern React (v18+) deprecates `ReactDOM.render` in favor of `createRoot`. Additionally, passing `null` to the mount point without validation triggers a runtime error; adding a guard is standard practice for bootstrapping React apps.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
