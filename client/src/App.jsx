@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified a stale closure risk in the `removeFile` function which relies on outer-scope `files` state rather than a functional state update, potentially leading to incorrect list filtering if multiple operations occur rapidly or state is out of sync.
-// Why: The current implementation `files.filter` captures the `files` state from the render cycle in which the event handler was created. Using the functional update form `setFiles(prev => prev.filter(...))` is the standard React pattern to ensure the operation is based on the most recent state, preventing edge-case bugs and race conditions without altering runtime contracts.
+// [Cadence Suggestion] Stale closure risk in `removeFile` – uses outer `files` state instead of a functional updater, which can lead to incorrect removal when multiple rapid state updates occur.
+// Why: React state updates are asynchronous; `removeFile` captures the `files` value from the render cycle in which it was created. If the component re-renders (e.g., after an upload) before `removeFile` is invoked, the closure will reference an outdated array, causing the removal logic to filter on stale data. Using the functional updater form `setFiles(prev => prev.filter(...))` ensures the operation works with the most recent state.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
