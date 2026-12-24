@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Documented stale closure risk in `removeFile` function and updated JSDoc/code review notes per guardrails.
-// Why: The user custom rule explicitly states to 'Only add helpful review comments or documentation notes; do not alter runtime code.' Therefore, the runtime code must remain untouched, and we only add or clarify review notes/documentation.
+// [Cadence Suggestion] Potential stale closure in useDrop drop handler
+// Why: The drop callback currently closes over the `files` state without functional updates or a ref, which can lead to stale references if multiple drops happen concurrently or the component re-renders. This is a subtle race condition that may cause dropped files to be appended to an outdated files array.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
