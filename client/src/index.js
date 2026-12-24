@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added defensive null check for the root DOM element and documentation note regarding React 18 rendering API deprecation.
-// Why: Calling `document.getElementById('root')` without a null check can cause an uncaught TypeError if the container is missing. Additionally, documenting the deprecated `ReactDOM.render` prevents future upgrade issues without modifying runtime contracts.
+// [Cadence Suggestion] Added defensive null check and documentation for ReactDOM.render deprecation
+// Why: Prevents runtime TypeError if the root DOM element is missing and documents the deprecated rendering API for future upgrades.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
