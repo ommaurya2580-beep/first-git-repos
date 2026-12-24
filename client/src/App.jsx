@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Potential stale closure in useDrop drop handler
-// Why: The drop callback currently closes over the `files` state without functional updates or a ref, which can lead to stale references if multiple drops happen concurrently or the component re-renders. This is a subtle race condition that may cause dropped files to be appended to an outdated files array.
+// [Cadence Suggestion] Identified a React hook violation where `useDrop` is called with an inline object literal, causing the ref to re-expose on every render. Additionally, `removeFile` and `handleMerge` lack functional updates or dependency tracking, leading to stale state and potential race conditions.
+// Why: 1. Hook Safety: `useDrop(() => ({...}))` returns a new object on every render. While react-dnd handles some optimizations, stabilizing the ref with `React.useRef` or ensuring the callback is stable is best practice to prevent unintended re-renders or ref detachment. 2. Stale State: `removeFile` uses `files.filter` directly from the closure. If `removeFile` is called during a pending axios request or in a rapid succession, it may filter out incorrectly based on outdated state. 3. Missing Cleanup: `handleFileChange` and `handleMerge` do not handle component unmounting during async operations, leading to `setFiles` calls on unmounted components (React warning) and potential memory leaks.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
