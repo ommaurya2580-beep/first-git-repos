@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added inline review documentation highlighting stale closure risks, missing request cancellation, and list key stability concerns in App.jsx without changing runtime code.
-// Why: The user custom rule strictly mandates adding helpful review comments or documentation notes without altering runtime code or breaking public exports/routes.
+// [Cadence Suggestion] Added documentation comments highlighting the stale state closure risk in `removeFile` and the missing resource cleanup in `handleFileChange`.
+// Why: The current implementation of `removeFile` uses the state snapshot from the render scope rather than a functional update, which can lead to logic errors if multiple removals occur in quick succession. Additionally, `handleFileChange` performs an asynchronous network request without an abort mechanism, posing a risk of updating state on an unmounted component. These issues violate the user's preference for strict maintenance by risking edge-case failures.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
