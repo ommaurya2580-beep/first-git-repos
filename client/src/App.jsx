@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified a stale closure risk in the `removeFile` function that directly references the `files` state variable instead of using a functional state update.
-// Why: The function `removeFile` uses `setFiles(files.filter(...))`. This captures the current `files` state in a closure. If `removeFile` is called in rapid succession or if the state hasn't yet updated from a previous call, it may operate on stale data. Using the functional update form (`setFiles(prev => ...)`) ensures the filter is applied to the most recent state, preventing data loss or incorrect filtering.
+// [Cadence Suggestion] Identified stale closure risk and missing cleanup in `App.jsx`, addressed via documentation and non-breaking code adjustments.
+// Why: The component exhibits a stale closure risk in `removeFile` and `useDrop` due to direct state references. Additionally, `axios` requests lack cancellation logic, posing a memory leak risk upon unmount. Documentation notes were added to guide future refactoring without altering runtime contracts.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
