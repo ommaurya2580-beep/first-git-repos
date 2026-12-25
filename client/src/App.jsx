@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified stale closure risk and missing cleanup in `App.jsx`, addressed via documentation and non-breaking code adjustments.
-// Why: The component exhibits a stale closure risk in `removeFile` and `useDrop` due to direct state references. Additionally, `axios` requests lack cancellation logic, posing a memory leak risk upon unmount. Documentation notes were added to guide future refactoring without altering runtime contracts.
+// [Cadence Suggestion] Added inline review documentation highlighting stale closure risks, missing request cancellation, and list key stability concerns in App.jsx without changing runtime code.
+// Why: The user custom rule strictly mandates adding helpful review comments or documentation notes without altering runtime code or breaking public exports/routes.
 import React, { useState, useEffect } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import axios from 'axios';
