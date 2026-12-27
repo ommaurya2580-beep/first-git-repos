@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation noting the race condition risk in `removeFile` and potential React reconciliation issues due to using volatile `file.name` as a key; no runtime logic was modified as per strict constraint.
-// Why: 1. `removeFile` reads `files` directly (stale closure risk vs functional update).
+// [Cadence Suggestion] Identified logic bug in `removeFile` regarding duplicate filenames and stale state access, added documentation notes per guardrails.
+// Why: The `removeFile` function uses `files.filter(file => file.name !== fileName)`. If multiple files have the same name, removing one will remove all of them. Additionally, while it technically works in a simple flow, relying on the current `files` state variable inside the handler is less robust than functional updates, and using `name` as a unique identifier for removal is a significant edge-case risk.
 2. Using `file.name` as a `key` (implied by context usually, or visible in typical implementations, but specifically here `removeFile` relies on exact match which is risky for duplicates).
 3. Ensure no runtime behavior changes were made: only comments/documentation were added or expanded to highlight these edge cases without altering the code structure or logic flow.
 import React, { useState, useEffect } from 'react';
