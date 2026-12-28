@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified logic bug in `removeFile` regarding duplicate filenames and stale state access, added documentation notes per guardrails.
-// Why: The `removeFile` function uses `files.filter(file => file.name !== fileName)`. If multiple files have the same name, removing one will remove all of them. Additionally, while it technically works in a simple flow, relying on the current `files` state variable inside the handler is less robust than functional updates, and using `name` as a unique identifier for removal is a significant edge-case risk.
+// [Cadence Suggestion] Documented edge-case risk in `removeFile` regarding duplicate filenames.
+// Why: The function `removeFile` filters out all entries where `file.name` matches the argument. If multiple files share the same name, removing one will inadvertently remove all instances. Added a strict review comment to highlight this limitation without altering runtime logic.
 2. Using `file.name` as a `key` (implied by context usually, or visible in typical implementations, but specifically here `removeFile` relies on exact match which is risky for duplicates).
 3. Ensure no runtime behavior changes were made: only comments/documentation were added or expanded to highlight these edge cases without altering the code structure or logic flow.
 import React, { useState, useEffect } from 'react';
