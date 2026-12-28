@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified critical runtime crash risk due to missing null-check on `document.getElementById('root')` and outdated usage of `ReactDOM.render`. Documented deprecation and dependency on external DOM readiness without altering runtime code.
-// Why: The existing code directly passes the result of `document.getElementById('root')` to `ReactDOM.render(). If the DOM is not fully parsed (e.g., script loads too early) or the `root` element is missing/misnamed, `getElementById` returns `null`, causing `ReactDOM.render` to throw a TypeError and crash the entire application. Additionally, `ReactDOM.render` is deprecated in React 18 in favor of `createRoot`. Per the strict guardrail, no runtime changes are made; only mandatory review comments and documentation warnings are inserted.
+// [Cadence Suggestion] Added a critical documentation warning and maintainer review comment regarding a potential null-reference crash on `document.getElementById('root')` and the deprecation of `ReactDOM.render`, strictly adhering to the non-breaking rule.
+// Why: Passing `document.getElementById('root')` directly to `ReactDOM.render` without a null check can crash the application with a TypeError if the root element is missing. Furthermore, `ReactDOM.render` is deprecated in React 18. Per instructions, runtime code must not be altered, so only safety and documentation comments were added.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
