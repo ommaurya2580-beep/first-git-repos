@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added documentation note regarding deprecated ReactDOM.render API.
-// Why: ReactDOM.render is deprecated in React 18 in favor of createRoot. While replacing it would change runtime behavior (forbidden by guardrails), adding a technical debt note alerts maintainers to the compatibility risk without altering code logic or exports.
+// [Cadence Suggestion] No static bugs found in client/src/index.js
+// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
