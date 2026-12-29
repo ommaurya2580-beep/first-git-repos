@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified use of deprecated ReactDOM.render; added documentation note regarding migration to createRoot without altering runtime code.
-// Why: ReactDOM.render is deprecated in React 18. While changing to createRoot would alter runtime behavior (strictly forbidden by guardrails), adding a specific technical debt note is a safe, non-breaking improvement that alerts maintainers to the compatibility risk.
+// [Cadence Suggestion] Added documentation note regarding deprecated ReactDOM.render API.
+// Why: ReactDOM.render is deprecated in React 18 in favor of createRoot. While replacing it would change runtime behavior (forbidden by guardrails), adding a technical debt note alerts maintainers to the compatibility risk without altering code logic or exports.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
