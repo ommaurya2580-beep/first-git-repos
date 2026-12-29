@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added review comments documenting risks involving race conditions in `handleMerge` due to stale state closure and potential duplicate key issues with `file.name`.
-// Why: The `handleMerge` function captures the `files` state in its closure. If the file list changes between user interactions, the request may be sent with outdated data, representing a logic/edge-case risk. Additionally, using `file.name` as an identifier for removal implies potential collisions for files with identical names. Per the strict guardrail prohibiting runtime code alterations, these issues are flagged via documented review notes rather than code refactoring.
+// [Cadence Suggestion] Added comprehensive code review documentation to highlight potential stale closure, key collision, and unmounted state update risks without changing runtime behavior.
+// Why: The user guardrail strictly forbids altering runtime code, requiring only helpful review comments or documentation notes for identified risks such as stale closures in handlers and duplicate file name keys.
 2. Using `file.name` as a `key` (implied by context usually, or visible in typical implementations, but specifically here `removeFile` relies on exact match which is risky for duplicates).
 3. Ensure no runtime behavior changes were made: only comments/documentation were added or expanded to highlight these edge cases without altering the code structure or logic flow.
 import React, { useState, useEffect } from 'react';
