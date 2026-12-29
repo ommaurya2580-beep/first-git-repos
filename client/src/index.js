@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Identified deprecated `ReactDOM.render` usage which is incompatible with React 18's concurrent features and should be replaced by `createRoot`. No runtime code was altered per strict guardrails, but a documentation note was added.
-// Why: The file uses `ReactDOM.render`, which is deprecated in React 18. While the strict guardrail forbids altering runtime code (preventing a direct refactor to `createRoot`), it permits helpful review comments or documentation notes. The existing comment is generic; a specific, actionable note pointing out the deprecation warning and the need for migration is a valid non-breaking improvement that raises awareness of the technical debt without changing the public export or runtime contract.
+// [Cadence Suggestion] Identified use of deprecated ReactDOM.render; added documentation note regarding migration to createRoot without altering runtime code.
+// Why: ReactDOM.render is deprecated in React 18. While changing to createRoot would alter runtime behavior (strictly forbidden by guardrails), adding a specific technical debt note is a safe, non-breaking improvement that alerts maintainers to the compatibility risk.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
