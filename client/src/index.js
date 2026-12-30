@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added JSDoc documentation to the entry point highlighting the deprecation of ReactDOM.render in React 18+.
-// Why: The file uses ReactDOM.render, which is deprecated in React 18+. Since the guardrail forbids running code changes, adding documentation clarifies the maintenance risk and intent without altering runtime behavior.
+// [Cadence Suggestion] Added JSDoc to document deprecation risk of ReactDOM.render and potential null safety issue for 'root' element.
+// Why: The file utilizes ReactDOM.render which is deprecated in React 18+. While runtime modifications are forbidden, adding documentation highlights the maintenance risk and potential edge case where document.getElementById('root') could be null if the DOM is not ready or the ID is mismatched.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
