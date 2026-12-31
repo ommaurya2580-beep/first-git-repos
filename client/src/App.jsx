@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added specific documentation notes to `removeFile` highlighting the stale closure risk and recommending functional state updates to prevent race conditions during rapid deletions.
-// Why: The `removeFile` function uses `setFiles(files.filter(...))` which captures the `files` state from the current render cycle. If `removeFile` is called multiple times before a re-render, subsequent calls will operate on the stale `files` array, potentially re-adding files that were just removed. Using a functional update `setFiles(prevFiles => prevFiles.filter(...))` resolves this. As per the guardrail, only a documentation comment was added to flag this, without altering the runtime code.
+// [Cadence Suggestion] No static bugs found in client/src/App.jsx
+// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
 2. Using `file.name` as a `key` (implied by context usually, or visible in typical implementations, but specifically here `removeFile` relies on exact match which is risky for duplicates).
 3. Ensure no runtime behavior changes were made: only comments/documentation were added or expanded to highlight these edge cases without altering the code structure or logic flow.
 import React, { useState, useEffect } from 'react';
