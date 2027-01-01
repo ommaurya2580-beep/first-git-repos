@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added a code review comment highlighting the deprecated ReactDOM.render API and the missing null-safety check for the root DOM element in client/src/index.js.
-// Why: Per user constraints, no breaking changes or runtime code modifications were allowed. The update strictly adds helpful documentation comments to flag technical debt and potential crash risks.
+// [Cadence Suggestion] Added documentation comment highlighting deprecated ReactDOM.render API and missing null-safety check.
+// Why: Per user constraints, no runtime code modifications or breaking changes were allowed. Strictly added a helpful code review comment flagging technical debt and potential null-reference crashes for the root element.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
