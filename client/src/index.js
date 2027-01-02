@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added review comments for ReactDOM.render deprecation and null reference risk without altering runtime code.
-// Why: Per strict constraints, code logic cannot be altered, so only non-breaking review comments/documentation notes were added to highlight the React 18 deprecation and potential null-reference error for missing root elements.
+// [Cadence Suggestion] Added review comments regarding ReactDOM.render deprecation and null reference risk.
+// Why: The code uses the legacy ReactDOM.render API which is deprecated in React 18. Additionally, there is no guard to ensure document.getElementById('root') returns a valid DOM element, which could cause a runtime TypeError if the element is missing.
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
